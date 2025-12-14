@@ -1,4 +1,5 @@
 public class Hero {
+    private int id;
     private String name;
     private int level;
     private int hp;
@@ -8,6 +9,7 @@ public class Hero {
     private java.util.List<Effect> effects;
     
     public Hero(String name, int level, int hp, int ap) {
+        this.id=0;
         this.name = name;
         this.level = level;
         this.hp = hp;
@@ -16,7 +18,8 @@ public class Hero {
         this.skills = new java.util.ArrayList<>();
         this.effects = new java.util.ArrayList<>();
     }
-    
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
     public String getName() { return name; }
     public int getLevel() { return level; }
     public int getHp() { return hp; }

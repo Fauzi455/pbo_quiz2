@@ -107,6 +107,43 @@ public class enemystatuspanel extends JPanel {
     public Enemy getCurrentEnemy() {
         return currentEnemy;
     }
+    
+    // TAMBAHKAN METHOD INI
+    public void setCurrentEnemy(Enemy enemy) {
+        this.currentEnemy = enemy;
+        if (enemy != null) {
+            txtNama.setText(enemy.getName());
+            txtHP.setText(String.valueOf(enemy.getHp()));
+            txtAP.setText(String.valueOf(enemy.getAp()));
+            txtThreat.setText(String.valueOf(enemy.getThreat()));
+            chkBoss.setSelected(enemy.isBoss());
+        }
+    }
+    
+    // TAMBAHKAN METHOD INI
+    public void updateDisplay() {
+        if (currentEnemy != null) {
+            txtNama.setText(currentEnemy.getName());
+            txtHP.setText(String.valueOf(currentEnemy.getHp()));
+            txtAP.setText(String.valueOf(currentEnemy.getAp()));
+            txtThreat.setText(String.valueOf(currentEnemy.getThreat()));
+            chkBoss.setSelected(currentEnemy.isBoss());
+        }
+    }
+    
+    // TAMBAHKAN METHOD INI
+    public void clearEnemy() {
+        currentEnemy = null;
+        txtNama.setText("Masukkan nama musuh");
+        txtNama.setForeground(Color.GRAY);
+        txtHP.setText("Masukkan HP musuh");
+        txtHP.setForeground(Color.GRAY);
+        txtAP.setText("Masukkan AP musuh");
+        txtAP.setForeground(Color.GRAY);
+        txtThreat.setText("Masukkan Threat musuh");
+        txtThreat.setForeground(Color.GRAY);
+        chkBoss.setSelected(false);
+    }
 
     private void addPlaceholder(JTextField field, String placeholder) {
         field.addFocusListener(new FocusAdapter() {

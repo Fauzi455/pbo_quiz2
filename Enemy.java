@@ -1,4 +1,5 @@
 public class Enemy {
+    private int id;
     private String name;
     private int hp;
     private int maxHp;
@@ -8,6 +9,7 @@ public class Enemy {
     private boolean isBoss;
     
     public Enemy(String name, int hp, int ap, int threat, boolean isBoss) {
+        this.id=0;
         this.name = name;
         this.hp = hp;
         this.maxHp = hp;
@@ -16,7 +18,8 @@ public class Enemy {
         this.skills = new java.util.ArrayList<>();
         this.isBoss = isBoss;
     }
-    
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
     public String getName() { return name; }
     public int getHp() { return hp; }
     public int getMaxHp() { return maxHp; }

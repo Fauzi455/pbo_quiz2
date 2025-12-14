@@ -15,7 +15,7 @@ public class herostatuspanel extends JPanel {
 
     public herostatuspanel() {
         setLayout(null);
-        setBorder(new TitledBorder("HeroStatus"));
+        setBorder(new TitledBorder("Hero Status"));
         String placeholderNama = "Masukkan nama hero";
         String placeholderLevel = "Masukkan level hero";
         String placeholderHP = "Masukkan HP hero";
@@ -87,6 +87,40 @@ public class herostatuspanel extends JPanel {
     
     public Hero getCurrentHero() {
         return currentHero;
+    }
+    
+    // TAMBAHKAN METHOD INI
+    public void setCurrentHero(Hero hero) {
+        this.currentHero = hero;
+        if (hero != null) {
+            txtNama.setText(hero.getName());
+            txtLevel.setText(String.valueOf(hero.getLevel()));
+            txtHP.setText(String.valueOf(hero.getHp()));
+            txtAP.setText(String.valueOf(hero.getAp()));
+        }
+    }
+    
+    // TAMBAHKAN METHOD INI
+    public void updateDisplay() {
+        if (currentHero != null) {
+            txtNama.setText(currentHero.getName());
+            txtLevel.setText(String.valueOf(currentHero.getLevel()));
+            txtHP.setText(String.valueOf(currentHero.getHp()));
+            txtAP.setText(String.valueOf(currentHero.getAp()));
+        }
+    }
+    
+    // TAMBAHKAN METHOD INI
+    public void clearHero() {
+        currentHero = null;
+        txtNama.setText("Masukkan nama hero");
+        txtNama.setForeground(Color.GRAY);
+        txtLevel.setText("Masukkan level hero");
+        txtLevel.setForeground(Color.GRAY);
+        txtHP.setText("Masukkan HP hero");
+        txtHP.setForeground(Color.GRAY);
+        txtAP.setText("Masukkan AP hero");
+        txtAP.setForeground(Color.GRAY);
     }
 
     private void addPlaceholder(JTextField field, String placeholder) {
